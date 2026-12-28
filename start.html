@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#102535">
   <meta name="referrer" content="no-referrer">
-  <meta name="description" content="Play the L01 Decision Lab and explore a four-tray soil experiment. Compare surface temperature, water content and mass loss with simulated data.">
+  <meta name="description" content="Play the L01 Decision Lab and explore a four-tray soil experiment. Compare surface temperature, water content and mass loss with simulated data. Download the two-game QR poster for A3 or A4 printing.">
   <title>Soil Lab · Cooler, Wetter or Drying?</title>
   <style>
     @font-face { font-family: Inter; src: url("assets/inter.woff2") format("woff2"); font-weight: 100 900; font-display: swap }
@@ -134,6 +134,74 @@
       .hero h1 { font-size: 7.7vw }
       li a { font-size: .85rem; gap: .5rem }
     }
+    #poster {
+      scroll-margin-top: 1.2rem; margin-top: 2rem;
+      display: grid; grid-template-columns: minmax(17rem, 32%) minmax(0, 1fr);
+      border: 1px solid #cdd8cd; border-radius: 16px; background: #fffefa;
+    }
+    .poster-preview {
+      position: relative; display: grid; place-items: center; padding: 1.8rem;
+      overflow: hidden; border-radius: 15px 0 0 15px; background: #d7e8da;
+    }
+    .poster-preview::before {
+      content: ""; position: absolute; inset: -15%; transform: rotate(-24deg);
+      background: repeating-radial-gradient(ellipse at 9% 30%, transparent 0 12px, #779f8b42 12.5px 13px, transparent 13.5px 16px);
+    }
+    .poster-preview img {
+      width: min(100%, 14.5rem); height: auto; position: relative;
+      box-shadow: 0 12px 26px #123e362e, 0 1px 5px #142c302b; outline: 1px solid #12382d0f;
+    }
+    .poster-copy { align-self: center; padding: clamp(1.7rem, 3.2vw, 2.85rem) }
+    .poster-copy h2 {
+      margin: .72rem 0 .85rem; font: normal clamp(2.15rem, 4vw, 3.35rem)/1.07 Georgia, serif;
+      letter-spacing: -.045em; text-wrap: balance;
+    }
+    .poster-copy h2 em { color: var(--teal) }
+    .poster-copy p { color: var(--soft); max-width: 56ch }
+    .poster-files { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; margin: 1.45rem 0 1.15rem }
+    .poster-files a {
+      padding: .97rem; display: grid; grid-template-columns: 1fr auto; align-items: center;
+      gap: .32rem; background: var(--teal); color: #fff; border-radius: 9px;
+    }
+    .poster-files strong { font: 670 1.1rem/1.2 var(--display); letter-spacing: -.025em }
+    .poster-files small { grid-column: 1 / -1; color: #dfede4; font-size: .79rem; line-height: 1.4 }
+    .poster-files svg { color: var(--citrus) }
+    .poster-files a:hover { background: var(--ink) }
+    .poster-copy .print-note { font-size: .88rem; max-width: none }
+    .print-note a { color: var(--teal); font-weight: 650; text-decoration: underline; text-underline-offset: .18em }
+    .print-note a:hover { color: var(--ink) }
+    @media (max-width: 1050px) {
+      .poster-copy { padding: 1.55rem }
+      .poster-files { gap: .52rem }
+      .poster-files a { padding: .85rem .75rem }
+      .poster-files small { font-size: .75rem }
+    }
+    @media (max-width: 936px) {
+      #poster { grid-template-columns: minmax(14rem, 37%) minmax(0, 1fr) }
+      .poster-files { grid-template-columns: 1fr; margin: 1rem 0 }
+      .poster-files a { display: flex; padding: .76rem .94rem; gap: .65rem; flex-wrap: wrap }
+      .poster-files svg { margin-left: auto; order: 2 }
+      .poster-files strong { font-size: 1rem; min-width: 3.65rem }
+      .poster-files small { font-size: .81rem }
+      .poster-preview { padding: 1.45rem }
+      .poster-copy p { font-size: .93rem }
+    }
+    @media (max-width: 680px) {
+      #poster { display: flex; flex-direction: column; border-radius: 12px; margin-top: 1.35rem; scroll-margin-top: .75rem }
+      .poster-preview { border-radius: 11px 11px 0 0; padding: 1.2rem }
+      .poster-preview img { width: 10.5rem }
+      .poster-copy { padding: 1.4rem 1.25rem }
+      .poster-copy h2 { font-size: clamp(1.9rem, 7.7vw, 2.4rem) }
+      .poster-copy .eyebrow svg { width: 19px }
+    }
+    @media (max-width: 400px) {
+      header .links { gap: .68rem; font-size: .77rem }
+      header .brand { gap: .38rem; font-size: 1.14rem }
+      header .brand svg { width: 21px }
+      header .links a svg { display: none }
+      .poster-files a { gap: .4rem; padding-inline: .75rem }
+      .poster-files small { font-size: .74rem }
+    }
     @media (prefers-reduced-motion: no-preference) {
       .arrow { transition: transform .18s ease }
       .activity:hover .arrow, .planner:hover .arrow { transform: translateX(4px) }
@@ -152,6 +220,7 @@
           Soil Lab
         </div>
         <div class="links">
+          <a href="#poster">Poster</a>
           <a href="#resources">Resources</a>
           <a href="https://github.com/KonlavachMengsuwan/soil-lab">GitHub
             <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
@@ -207,6 +276,37 @@
       </div>
       <svg class="arrow" width="24" height="24" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg>
     </a>
+    <section id="poster" aria-labelledby="poster-title">
+      <a class="poster-preview" href="output/pdf/Soil-Lab-Games-Poster-A4.pdf" aria-label="Preview the games poster as an A4 PDF">
+        <img src="docs/figures/games-poster.jpg" width="725" height="1024" loading="lazy"
+             alt="Soil Lab poster showing the camera and balance, four thermal trays and a QR code for each game.">
+      </a>
+      <div class="poster-copy">
+        <div class="eyebrow">
+          <svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+            <path d="M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6zM17.5 11h.5"/>
+          </svg>
+          Printable games poster
+        </div>
+        <h2 id="poster-title">Can you read <em>the soil?</em></h2>
+        <p>Each QR code opens a different game. Scan the printed poster with your phone or tap a code in the PDF to play.</p>
+        <div class="poster-files" role="group" aria-label="Download the games poster">
+          <a href="output/pdf/Soil-Lab-Games-Poster-A3.pdf" download aria-label="Download A3 PDF for noticeboards, 4.6 MB">
+            <strong>A3 PDF</strong> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
+            <small>Noticeboards · 4.6 MB</small>
+          </a>
+          <a href="output/pdf/Soil-Lab-Games-Poster-A4.pdf" download aria-label="Download A4 PDF for handouts, 4.6 MB">
+            <strong>A4 PDF</strong> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
+            <small>Handouts · 4.6 MB</small>
+          </a>
+          <a href="output/pdf/Soil-Lab-Games-Poster.png" download aria-label="Download PNG image for sharing, 1.5 MB">
+            <strong>PNG</strong> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
+            <small>For sharing · 1.5 MB</small>
+          </a>
+        </div>
+        <p class="print-note">To print, open the <a href="output/pdf/Soil-Lab-Games-Poster-A3.pdf">A3 PDF</a> or <a href="output/pdf/Soil-Lab-Games-Poster-A4.pdf">A4 PDF</a> and choose portrait orientation.</p>
+      </div>
+    </section>
     <section id="resources" aria-labelledby="downloads">
       <h2 id="downloads">At the bench</h2>
       <p>Open the guides in your browser or download a workbook for Excel. Keep practice data separate from your own measurements.</p>

@@ -4,6 +4,7 @@
   <strong><a href="https://konlavachmengsuwan.github.io/soil-lab/start.html">Open Soil Lab</a></strong> &nbsp; · &nbsp;
   <a href="https://konlavachmengsuwan.github.io/soil-lab/L01-Decision-Lab.html">Play the decision game</a> &nbsp; · &nbsp;
   <a href="https://konlavachmengsuwan.github.io/soil-lab/index.html">Compare four trays</a> &nbsp; · &nbsp;
+  <a href="#print-the-games-poster">Print the poster</a> &nbsp; · &nbsp;
   <a href="https://github.com/KonlavachMengsuwan/soil-lab/archive/refs/heads/main.zip">Download the offline kit</a>
 </p>
 
@@ -20,6 +21,24 @@
 | Design a measurement check | [**Threshold planner**](https://konlavachmengsuwan.github.io/soil-lab/L01-threshold-planner.html) | Halve the target temperature difference. How precise must the camera be now? |
 
 For offline use, [download the ZIP](https://github.com/KonlavachMengsuwan/soil-lab/archive/refs/heads/main.zip), extract it and open `start.html`. The two games also run as standalone files, `L01-Decision-Lab.html` and `index.html`. The guided reading starts with the [four-page quick guide](output/pdf/Quick-guide.pdf).
+
+## Print the games poster
+
+<table>
+<tr>
+<td align="center" width="28%">
+<a href="https://konlavachmengsuwan.github.io/soil-lab/output/pdf/Soil-Lab-Games-Poster-A4.pdf"><img src="docs/figures/games-poster.jpg" alt="Preview the A4 poster with a QR code for each game" width="176"></a>
+</td>
+<td>
+<h3>Can you read the soil?</h3>
+<p>Scan either QR code on the poster or tap it in the PDF to play. Each code opens one game without a sign-in.</p>
+<p><strong><a href="https://konlavachmengsuwan.github.io/soil-lab/output/pdf/Soil-Lab-Games-Poster-A3.pdf">A3 PDF</a></strong> · Noticeboards and lab walls<br>
+<strong><a href="https://konlavachmengsuwan.github.io/soil-lab/output/pdf/Soil-Lab-Games-Poster-A4.pdf">A4 PDF</a></strong> · Classroom handouts<br>
+<strong><a href="https://konlavachmengsuwan.github.io/soil-lab/output/pdf/Soil-Lab-Games-Poster.png">PNG image</a></strong> · Slides and group chats</p>
+<p><a href="https://konlavachmengsuwan.github.io/soil-lab/start.html#poster"><strong>Download the poster</strong></a> or open a PDF above to print in portrait.</p>
+</td>
+</tr>
+</table>
 
 ## Learning objectives
 

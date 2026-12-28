@@ -18,6 +18,10 @@ files below also work on their own in a browser with JavaScript enabled.
     Explore how a target contrast changes the precision you need.
     The values are planning examples. Agree a plan before measuring.
 
+For the two-game QR poster, open the Poster section in start.html.
+Print Soil-Lab-Games-Poster-A3.pdf for a wall or the A4 version for
+handouts. Both PDFs and the shareable PNG are in output/pdf.
+
 Print the guides from output/pdf. Begin with Quick-guide.pdf or
 Cooler-Wetter-or-Drying-Guidebook.pdf. The game answers appear in
 L01-Practice-Workbook-Guide.pdf. Bench-postures.pdf fits on one A4 sheet.
