@@ -2,15 +2,37 @@
 
 <p align="center">
   <strong><a href="https://konlavachmengsuwan.github.io/soil-lab/start.html">Open Soil Lab</a></strong> &nbsp; · &nbsp;
-  <a href="https://konlavachmengsuwan.github.io/soil-lab/L01-Decision-Lab.html">Play the decision game</a> &nbsp; · &nbsp;
-  <a href="https://konlavachmengsuwan.github.io/soil-lab/index.html">Compare four trays</a> &nbsp; · &nbsp;
-  <a href="#print-the-games-poster">Print the poster</a> &nbsp; · &nbsp;
-  <a href="https://github.com/KonlavachMengsuwan/soil-lab/archive/refs/heads/main.zip">Download the offline kit</a>
+  <a href="https://konlavachmengsuwan.github.io/soil-lab/L01-Decision-Lab.html">Decision Lab</a> &nbsp; · &nbsp;
+  <a href="https://konlavachmengsuwan.github.io/soil-lab/index.html">Four trays</a> &nbsp; · &nbsp;
+  <a href="#student-worksheet">Student worksheet</a> &nbsp; · &nbsp;
+  <a href="#print-the-games-poster">Poster</a> &nbsp; · &nbsp;
+  <a href="https://github.com/KonlavachMengsuwan/soil-lab/archive/refs/heads/main.zip">Offline kit</a>
 </p>
 
-**A soil tray looks cooler than its neighbour. Is it wetter, or is it losing mass faster?** In one simulated run, the wetter of two trays loses mass more slowly. See if you can find them before you open the answer.
+**A soil tray looks cooler than its neighbour. Is it wetter, or is it losing mass faster?** Make a prediction, then use the camera and balance readings to test it.
 
 *Cooler, Wetter or Drying?* is an independent soil science teaching kit for students, instructors and laboratory teams. All the examples are simulated. You can play both activities in a browser without an account, camera or balance.
+
+## Student worksheet
+
+<table>
+<tr>
+<td>
+<p><strong>Both games · 60 minutes · 40 marks</strong></p>
+<p>Work alone or in pairs. You’ll need a phone or computer and a calculator.</p>
+<ol>
+<li><strong>Before you play</strong>, answer questions 1 and 2 on page 1. Predict what a cooler tray will tell you.</li>
+<li>Use the links or QR codes to open <strong>Decision Lab</strong>, then <strong>Four-tray comparison</strong>. Record your decisions and the readings that support them.</li>
+<li>Revisit your prediction. Which evidence can you still use after a simulated spill?</li>
+</ol>
+<p><strong><a href="https://konlavachmengsuwan.github.io/soil-lab/output/pdf/Soil-Lab-Student-Worksheet.pdf">Open the fillable PDF</a></strong> · <a href="https://konlavachmengsuwan.github.io/soil-lab/start.html#worksheet">Download from Soil Lab</a></p>
+<p>Save a copy before typing, or print all six pages in A4 portrait. The <a href="output/pdf/Soil-Lab-Student-Worksheet.pdf">offline copy</a> is in <code>output/pdf</code>.</p>
+</td>
+<td align="center" width="28%">
+<a href="https://konlavachmengsuwan.github.io/soil-lab/output/pdf/Soil-Lab-Student-Worksheet.pdf"><img src="docs/figures/worksheet-1.jpg" width="184" alt="Page 1 of the worksheet with prediction boxes and QR codes for both games"></a>
+</td>
+</tr>
+</table>
 
 ## Choose a starting point
 

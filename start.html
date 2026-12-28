@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#102535">
   <meta name="referrer" content="no-referrer">
-  <meta name="description" content="Play the L01 Decision Lab and explore a four-tray soil experiment. Compare surface temperature, water content and mass loss with simulated data. Download the two-game QR poster for A3 or A4 printing.">
+  <meta name="description" content="Play the L01 Decision Lab and explore a four-tray soil experiment. Compare surface temperature, water content and mass loss with simulated data. Download the fillable student worksheet and printable QR poster for both games.">
   <title>Soil Lab · Cooler, Wetter or Drying?</title>
   <style>
     @font-face { font-family: Inter; src: url("assets/inter.woff2") format("woff2"); font-weight: 100 900; font-display: swap }
@@ -134,11 +134,29 @@
       .hero h1 { font-size: 7.7vw }
       li a { font-size: .85rem; gap: .5rem }
     }
-    #poster {
+    #worksheet, #poster {
       scroll-margin-top: 1.2rem; margin-top: 2rem;
       display: grid; grid-template-columns: minmax(17rem, 32%) minmax(0, 1fr);
       border: 1px solid #cdd8cd; border-radius: 16px; background: #fffefa;
     }
+    #worksheet { grid-template-columns: minmax(0, 1fr) 40% }
+    .worksheet-preview {
+      display: grid; place-items: center; overflow: hidden; border-radius: 0 15px 15px 0;
+      background: radial-gradient(#8c6b3830 1px, transparent 1.3px) center / 15px 15px, #f8eaca;
+      padding-block: 2rem;
+    }
+    .worksheet-preview img {
+      grid-area: 1 / 1; width: min(52%, 13rem); height: auto; position: relative;
+      box-shadow: 0 10px 20px #593a1b30, 0 1px 5px #31241526;
+      transform: translateX(31%) rotate(9deg);
+    }
+    .worksheet-preview img + img { transform: translateX(-31%) rotate(-7deg) }
+    .worksheet-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.35rem; margin: 1.35rem 0 .9rem }
+    .worksheet-actions .action { margin: 0; gap: .7rem }
+    .worksheet-actions .action svg { color: var(--citrus) }
+    .worksheet-actions .action:hover { background: var(--ink) }
+    .worksheet-actions .open { padding-block: .6rem; color: var(--teal); font-weight: 650; text-decoration: underline; text-underline-offset: .22em }
+    .worksheet-actions .open:hover { color: var(--ink) }
     .poster-preview {
       position: relative; display: grid; place-items: center; padding: 1.8rem;
       overflow: hidden; border-radius: 15px 0 0 15px; background: #d7e8da;
@@ -151,13 +169,13 @@
       width: min(100%, 14.5rem); height: auto; position: relative;
       box-shadow: 0 12px 26px #123e362e, 0 1px 5px #142c302b; outline: 1px solid #12382d0f;
     }
-    .poster-copy { align-self: center; padding: clamp(1.7rem, 3.2vw, 2.85rem) }
-    .poster-copy h2 {
+    .handout-copy { align-self: center; padding: clamp(1.7rem, 3.2vw, 2.85rem) }
+    .handout-copy h2 {
       margin: .72rem 0 .85rem; font: normal clamp(2.15rem, 4vw, 3.35rem)/1.07 Georgia, serif;
       letter-spacing: -.045em; text-wrap: balance;
     }
-    .poster-copy h2 em { color: var(--teal) }
-    .poster-copy p { color: var(--soft); max-width: 56ch }
+    .handout-copy h2 em { color: var(--teal) }
+    .handout-copy p { color: var(--soft); max-width: 56ch }
     .poster-files { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; margin: 1.45rem 0 1.15rem }
     .poster-files a {
       padding: .97rem; display: grid; grid-template-columns: 1fr auto; align-items: center;
@@ -167,11 +185,12 @@
     .poster-files small { grid-column: 1 / -1; color: #dfede4; font-size: .79rem; line-height: 1.4 }
     .poster-files svg { color: var(--citrus) }
     .poster-files a:hover { background: var(--ink) }
-    .poster-copy .print-note { font-size: .88rem; max-width: none }
+    .handout-copy .print-note { font-size: .88rem; max-width: none }
+    .print-note span { white-space: nowrap }
     .print-note a { color: var(--teal); font-weight: 650; text-decoration: underline; text-underline-offset: .18em }
     .print-note a:hover { color: var(--ink) }
     @media (max-width: 1050px) {
-      .poster-copy { padding: 1.55rem }
+      .handout-copy { padding: 1.55rem }
       .poster-files { gap: .52rem }
       .poster-files a { padding: .85rem .75rem }
       .poster-files small { font-size: .75rem }
@@ -184,15 +203,21 @@
       .poster-files strong { font-size: 1rem; min-width: 3.65rem }
       .poster-files small { font-size: .81rem }
       .poster-preview { padding: 1.45rem }
-      .poster-copy p { font-size: .93rem }
+      .handout-copy p { font-size: .93rem }
     }
     @media (max-width: 680px) {
-      #poster { display: flex; flex-direction: column; border-radius: 12px; margin-top: 1.35rem; scroll-margin-top: .75rem }
+      #worksheet, #poster { display: flex; flex-direction: column; border-radius: 12px; margin-top: 1.35rem; scroll-margin-top: .75rem }
+      .worksheet-preview { order: -1; border-radius: 11px 11px 0 0; padding-block: 1.4rem }
+      .worksheet-preview img { width: min(48%, 9rem) }
+      .worksheet-actions { margin: 1.1rem 0 .6rem; gap: .35rem 1.1rem }
       .poster-preview { border-radius: 11px 11px 0 0; padding: 1.2rem }
       .poster-preview img { width: 10.5rem }
-      .poster-copy { padding: 1.4rem 1.25rem }
-      .poster-copy h2 { font-size: clamp(1.9rem, 7.7vw, 2.4rem) }
-      .poster-copy .eyebrow svg { width: 19px }
+      .handout-copy { padding: 1.4rem 1.25rem }
+      .handout-copy h2 { font-size: clamp(1.9rem, 7.7vw, 2.4rem) }
+      .handout-copy .eyebrow svg { width: 19px }
+    }
+    @media (max-width: 490px) {
+      .links .github { display: none }
     }
     @media (max-width: 400px) {
       header .links { gap: .68rem; font-size: .77rem }
@@ -220,9 +245,10 @@
           Soil Lab
         </div>
         <div class="links">
+          <a href="#worksheet">Worksheet</a>
           <a href="#poster">Poster</a>
           <a href="#resources">Resources</a>
-          <a href="https://github.com/KonlavachMengsuwan/soil-lab">GitHub
+          <a class="github" href="https://github.com/KonlavachMengsuwan/soil-lab">GitHub
             <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
               <path d="M3 13 13 3M3 3h10v10"/>
             </svg>
@@ -276,12 +302,38 @@
       </div>
       <svg class="arrow" width="24" height="24" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg>
     </a>
+    <section id="worksheet" aria-labelledby="worksheet-title">
+      <div class="handout-copy">
+        <div class="eyebrow">
+          <svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+            <path d="M7 3H4v18h16v-6M8 8h3m-3 4h1m2 4 3-.7 8-8-2.5-2.5-8 8zM17.5 7l2.5 2.5"/>
+          </svg>
+          Both games · 60 minutes
+        </div>
+        <h2 id="worksheet-title">Student <em>worksheet</em></h2>
+        <p>Start with questions 1 and 2 before you play. Then judge five lab runs in Decision Lab and compare four soil trays. Does the evidence support your prediction?</p>
+        <div class="worksheet-actions">
+          <a class="action" href="output/pdf/Soil-Lab-Student-Worksheet.pdf" download>
+            Download worksheet
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
+          </a>
+          <a class="open" href="output/pdf/Soil-Lab-Student-Worksheet.pdf">Open PDF</a>
+        </div>
+        <p class="print-note">Save a copy to type your answers, or print all six pages in A4 portrait. <span>PDF · 4.7 MB</span></p>
+      </div>
+      <div class="worksheet-preview">
+        <img src="docs/figures/worksheet-4.jpg" width="609" height="860" loading="lazy"
+             alt="Page 4 shows the four thermal trays and a table for recording measurements.">
+        <img src="docs/figures/worksheet-1.jpg" width="609" height="860" loading="lazy"
+             alt="Page 1 has space for a prediction and a QR code for each game.">
+      </div>
+    </section>
     <section id="poster" aria-labelledby="poster-title">
       <a class="poster-preview" href="output/pdf/Soil-Lab-Games-Poster-A4.pdf" aria-label="Preview the games poster as an A4 PDF">
         <img src="docs/figures/games-poster.jpg" width="725" height="1024" loading="lazy"
              alt="Soil Lab poster showing the camera and balance, four thermal trays and a QR code for each game.">
       </a>
-      <div class="poster-copy">
+      <div class="handout-copy">
         <div class="eyebrow">
           <svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
             <path d="M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6zM17.5 11h.5"/>
@@ -339,6 +391,7 @@
   <footer>
     <div class="wrap">
       <p>Independent teaching materials. Example limits illustrate planning and require local verification.</p>
+      <a href="https://github.com/KonlavachMengsuwan/soil-lab">GitHub</a>
       <a href="#top">Back to top ↑</a>
     </div>
   </footer>
