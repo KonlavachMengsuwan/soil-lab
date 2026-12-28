@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102535">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Play the L01 Decision Lab and explore a four-tray soil experiment. Compare surface temperature, water content and mass loss with simulated data.">
+  <title>Soil Lab · Cooler, Wetter or Drying?</title>
+  <style>
+    @font-face { font-family: Inter; src: url("assets/inter.woff2") format("woff2"); font-weight: 100 900; font-display: swap }
+    @font-face { font-family: Space; src: url("assets/space-grotesk.woff2") format("woff2"); font-weight: 300 700; font-display: swap }
+    :root {
+      --ink: #132f39;
+      --navy: #102535;
+      --teal: #075448;
+      --paper: #f7f5ed;
+      --citrus: #dcf578;
+      --soft: #475f62;
+      --line: #cfd7cb;
+      --display: Space, Inter, sans-serif;
+    }
+    * { box-sizing: border-box }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.55 Inter, Arial, sans-serif }
+    h1, h2, h3, ul, p { margin: 0 }
+    ul { padding: 0; list-style: none }
+    a { color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent }
+    a:focus-visible { outline: 3px solid #1972c2; outline-offset: 4px }
+    header a:focus-visible { outline-color: var(--citrus) }
+    svg { display: block; flex-shrink: 0 }
+    p { text-wrap: pretty }
+    .wrap { width: min(1120px, 90%); margin-inline: auto }
+    header { color: white; background: var(--navy) }
+    nav, .brand, .links, .links a, footer .wrap {
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    nav { padding: 1rem 0; border-bottom: 1px solid #ffffff36 }
+    .brand { gap: .65rem; font: 680 1.5rem/1 var(--display); letter-spacing: -.055em }
+    .brand svg { color: var(--citrus) }
+    .links { gap: clamp(1.25rem, 3vw, 2.5rem); font: 550 .9rem/1 var(--display) }
+    .links a { min-height: 2rem; gap: .35rem }
+    .links a:hover { color: var(--citrus) }
+    .hero { display: grid; align-items: center; grid-template-columns: 1fr 1.06fr; position: relative; padding: 3.25rem 0 5.4rem }
+    .hero h1 {
+      font: normal clamp(3.05rem, 6.1vw, 5.2rem)/.99 Georgia, "Times New Roman", serif;
+      letter-spacing: -.038em; color: #fffdf5; z-index: 1;
+    }
+    h1 em { display: block; color: var(--citrus) }
+    .hero p { grid-column: 1; margin-top: 1.35rem; max-width: 27em; font-size: clamp(1rem, 1.35vw, 1.15rem); color: #e3ebe9; z-index: 1 }
+    .hero img {
+      width: 57%; height: auto; position: absolute; right: -4%; top: 46%; transform: translateY(-50%);
+      mask-image: radial-gradient(ellipse 50% 50% at center, #000 53%, transparent);
+    }
+    .activities { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; position: relative; margin-top: -2.35rem }
+    .activity {
+      background: #fffefa; border: 1px solid #d5dad0; border-radius: 16px;
+      padding: clamp(1.5rem, 2.5vw, 2rem); display: flex; flex-direction: column; align-items: flex-start;
+      box-shadow: 0 6px 12px #112c3510;
+    }
+    .activity:hover, .activity:focus-visible { border-color: var(--teal); box-shadow: 0 6px 15px #112c351a }
+    .eyebrow {
+      display: flex; align-items: center; gap: .8rem; color: var(--teal);
+      font: 680 .78rem/1.2 var(--display); text-transform: uppercase; letter-spacing: .115em;
+    }
+    h2 { font: 670 clamp(1.65rem, 2.5vw, 2.2rem)/1.15 var(--display); letter-spacing: -.055em }
+    .activity h2 { margin: 1.15rem 0 .65rem }
+    .activity p { color: var(--soft); margin-bottom: 1.45rem; max-width: 43ch }
+    .action {
+      display: inline-flex; gap: 1.2rem; align-items: center; border-radius: 8px; padding: .82rem 1.12rem;
+      background: var(--teal); color: white; font: 650 1rem/1.25 var(--display); margin-top: auto;
+    }
+    .activity:hover .action { background: var(--ink) }
+    .planner {
+      margin-top: 1.35rem; display: flex; align-items: center; padding: 1.25rem 2rem; gap: 1.25rem;
+      background: #e4eddd; color: #153f37; border-radius: 12px;
+    }
+    .planner > svg:first-child { color: var(--teal) }
+    .planner strong { font: 670 1.2rem/1.25 var(--display); letter-spacing: -.035em }
+    .planner span { display: block; margin-top: .13rem; font-size: .92rem }
+    .planner:hover { background: #dcebc9 }
+    .planner:hover strong, li a:hover span { text-decoration: underline; text-underline-offset: .22em }
+    .arrow { flex: 0 0 auto; margin-left: auto }
+    #resources { padding: 3.65rem 0 2.7rem }
+    #resources h2 { font: normal clamp(2.2rem, 4vw, 3.35rem)/1.07 Georgia, serif; margin-bottom: .85rem }
+    #resources > p { max-width: 64ch; color: var(--soft) }
+    .guides { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2.5rem, 5.5vw, 5rem); margin-top: 2.15rem }
+    h3 { font: 650 1.24rem/1.4 var(--display); letter-spacing: -.035em; color: var(--teal) }
+    .guides p { color: var(--soft); font-size: .92rem; margin: .4rem 0 1.25rem }
+    ul { border-top: 2px solid #79958c }
+    li { border-bottom: 1px solid var(--line) }
+    li a { display: flex; justify-content: space-between; gap: 1rem; align-items: center; padding: .9rem .12rem; font-size: .95rem; font-weight: 530 }
+    li small { color: var(--soft); font-size: .75rem; white-space: nowrap; font-weight: 500 }
+    li a[download] small { color: var(--teal); font-weight: 700 }
+    footer .wrap { border-top: 1px solid var(--line); padding-block: 1.4rem 2.3rem; color: var(--soft); font-size: .83rem; gap: 2rem }
+    footer a { flex-shrink: 0; color: var(--teal); text-decoration: underline; text-underline-offset: .18rem; font-weight: 650 }
+    @media (min-width: 681px) {
+      .guides > section { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0 }
+    }
+    @media (max-width: 900px) {
+      .hero img { width: 56% }
+      .hero { padding-block: 2.5rem 4.65rem }
+      .hero p { max-width: 22em; margin-top: 1.1rem }
+      .activity { padding: 1.35rem }
+      .activity p { font-size: .95rem }
+    }
+    @media (max-width: 680px) {
+      nav { padding: .7rem 0 }
+      .links { font-size: .83rem; gap: 1rem }
+      .brand { font-size: 1.32rem; gap: .5rem }
+      .hero { grid-template-columns: 54% 46%; padding: 1rem 0 2.75rem }
+      .hero img { position: static; transform: none; width: 110% }
+      .hero h1 { font-size: clamp(1.65rem, 7.7vw, 3.1rem); line-height: 1.08 }
+      .hero p { grid-column: 1 / -1; margin-top: .5rem; font-size: .93rem; max-width: none }
+      .activities, .guides { grid-template-columns: 1fr }
+      .activities { margin-top: -1.32rem; gap: .85rem }
+      .activity { padding: 1.22rem 1.3rem; border-radius: 12px }
+      .activity h2 { margin: .68rem 0 .38rem }
+      .activity p { margin-bottom: 1rem; max-width: none; font-size: .92rem }
+      .action { padding: .77rem 1rem; font-size: .96rem }
+      .eyebrow { font-size: .7rem }
+      .eyebrow svg { width: 46px; height: auto }
+      .planner { gap: .85rem; padding: 1.15rem 1.3rem; margin-top: .9rem }
+      .planner > svg:first-child { display: none }
+      .planner strong { font-size: 1.1rem }
+      .planner span { font-size: .87rem }
+      #resources { padding-block: 2.5rem 1.3rem }
+      #resources > p, li a { font-size: .9rem }
+      .guides { gap: 2rem; margin-top: 1.7rem }
+      footer .wrap { border: none; gap: 1rem; flex-wrap: wrap }
+    }
+    @media (max-width: 359px) {
+      .links { gap: .7rem; font-size: .76rem }
+      .brand { font-size: 1.2rem }
+      .hero h1 { font-size: 7.7vw }
+      li a { font-size: .85rem; gap: .5rem }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .arrow { transition: transform .18s ease }
+      .activity:hover .arrow, .planner:hover .arrow { transform: translateX(4px) }
+    }
+  </style>
+</head>
+<body>
+  <header id="top">
+    <div class="wrap">
+      <nav aria-label="Main">
+        <div class="brand">
+          <svg width="26" height="26" viewBox="0 0 26 26" fill="currentColor" aria-hidden="true">
+            <rect width="11" height="11" rx="2"/><rect x="14" width="11" height="11" rx="2" fill="#ffb167"/>
+            <rect y="14" width="11" height="11" rx="2"/><rect x="14" y="14" width="11" height="11" rx="2"/>
+          </svg>
+          Soil Lab
+        </div>
+        <div class="links">
+          <a href="#resources">Resources</a>
+          <a href="https://github.com/KonlavachMengsuwan/soil-lab">GitHub
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+              <path d="M3 13 13 3M3 3h10v10"/>
+            </svg>
+          </a>
+        </div>
+      </nav>
+      <div class="hero">
+        <h1>Cooler, Wetter <em>or Drying?</em></h1>
+        <img src="training/art/bench.jpg" alt="Illustration of a thermal camera over a marked soil tray beside a balance and sample tins." width="1728" height="972">
+        <p>Does cooler soil hold more water or lose mass faster? Explore both possibilities with simulated measurements.</p>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="activities" aria-label="Choose an activity">
+      <a class="activity" href="L01-Decision-Lab.html" aria-labelledby="play">
+        <div class="eyebrow">
+          <svg aria-hidden="true" width="56" height="18" viewBox="0 0 56 18">
+            <circle cx="8" cy="9" r="8" fill="#20875f"/><circle cx="28" cy="9" r="8" fill="#f3b12b"/><circle cx="48" cy="9" r="8" fill="#cc5541"/>
+          </svg>
+          L01 · Practice game
+        </div>
+        <h2>Decision Lab</h2>
+        <p>Try five simulated lab sessions. Choose green, amber or red and see which readings explain each decision.</p>
+        <span class="action" id="play">Play Decision Lab
+          <svg class="arrow" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg>
+        </span>
+      </a>
+      <a class="activity" href="index.html" aria-labelledby="compare">
+        <div class="eyebrow">
+          <svg aria-hidden="true" width="71" height="18" viewBox="0 0 71 18">
+            <rect x="0" y="1" width="15" height="16" rx="3" fill="#38408d"/><rect x="18.5" y="1" width="15" height="16" rx="3" fill="#964398"/>
+            <rect x="37" y="1" width="15" height="16" rx="3" fill="#e35650"/><rect x="55.5" y="1" width="15" height="16" rx="3" fill="#ffb52e"/>
+          </svg>
+          T01 · Experiment
+        </div>
+        <h2>Four-tray comparison</h2>
+        <p>Compare trays B and C. Does the cooler tray rank higher for water content, mass loss or both?</p>
+        <span class="action" id="compare">Compare four trays
+          <svg class="arrow" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg>
+        </span>
+      </a>
+    </section>
+    <a class="planner" href="L01-threshold-planner.html">
+      <svg width="37" height="37" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M2 8h6m7 0h19M2 18h20m7 0h5M2 28h10m7 0h15"/>
+        <circle cx="11.5" cy="8" r="3.5"/><circle cx="25.5" cy="18" r="3.5"/><circle cx="15.5" cy="28" r="3.5"/>
+      </svg>
+      <div><strong>L01 threshold planner</strong>
+        <span>Change the differences you want to detect and see how precise your readings need to be.</span>
+      </div>
+      <svg class="arrow" width="24" height="24" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg>
+    </a>
+    <section id="resources" aria-labelledby="downloads">
+      <h2 id="downloads">At the bench</h2>
+      <p>Open the guides in your browser or download a workbook for Excel. Keep practice data separate from your own measurements.</p>
+      <div class="guides">
+        <section>
+          <h3>L01 · Check your instruments</h3>
+          <p>Try the five cases before reading the answers. For a real session, save a fresh copy of the blank workbook and set limits first.</p>
+          <ul>
+            <li><a href="workbooks/L01-Practice.xlsx" download><span>Practice workbook</span><small>XLSX ↓</small></a></li>
+            <li><a href="output/pdf/L01-Practice-Workbook-Guide.pdf"><span>Worked answers and screenshots</span><small>PDF · 12 pp.</small></a></li>
+            <li><a href="workbooks/L01-Acceptance.xlsx" download><span>Blank acceptance workbook</span><small>XLSX ↓</small></a></li>
+            <li><a href="output/pdf/L01-Acceptance-Plan.pdf"><span>Acceptance plan</span><small>PDF · 6 pp.</small></a></li>
+            <li><a href="output/pdf/L01-First-Session-Checklist.pdf"><span>First-session checklist</span><small>PDF · 6 pp.</small></a></li>
+            <li><a href="output/pdf/Bench-postures.pdf"><span>Bench postures poster</span><small>PDF · 1 p.</small></a></li>
+          </ul>
+        </section>
+        <section>
+          <h3>T01 · Plan a four-tray experiment</h3>
+          <p>Follow the quick guide for your first comparison. For a lab run, print a bench sheet and save a copy of the fillable records.</p>
+          <ul>
+            <li><a href="output/pdf/Quick-guide.pdf"><span>Quick guide</span><small>PDF · 4 pp.</small></a></li>
+            <li><a href="output/pdf/Cooler-Wetter-or-Drying-Guidebook.pdf"><span>Illustrated laboratory guidebook</span><small>PDF · 32 pp.</small></a></li>
+            <li><a href="output/pdf/Bench-sheet.pdf"><span>Printable bench sheet</span><small>PDF · 2 pp.</small></a></li>
+            <li><a href="output/pdf/Pilot-records.pdf"><span>Fillable pilot records</span><small>PDF · 3 pp.</small></a></li>
+          </ul>
+        </section>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">
+      <p>Independent teaching materials. Example limits illustrate planning and require local verification.</p>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+</body>
+</html>

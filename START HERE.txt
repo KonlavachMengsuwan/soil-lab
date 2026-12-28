@@ -1,0 +1,30 @@
+COOLER, WETTER OR DRYING?                                      SOIL LAB
+Independent teaching materials for soil science
+
+Extract the ZIP first. Open start.html to choose an activity. The three
+files below also work on their own in a browser with JavaScript enabled.
+
+1   L01-Decision-Lab.html
+    Decide whether each simulated instrument check is green, amber or red.
+    Select Check answer, then Test a change. Try Rounds for fresh examples.
+    To check a case in Excel, use workbooks/L01-Practice.xlsx, Practice C5.
+
+2   index.html
+    Compare B and C in Split rankings. Which is cooler? Which is wetter?
+    Which loses mass faster? In Pairs, use Try different limits and set
+    temperature to 1.3 °C. Select Done to leave this preview.
+
+3   L01-threshold-planner.html
+    Explore how a target contrast changes the precision you need.
+    The values are planning examples. Agree a plan before measuring.
+
+Print the guides from output/pdf. Begin with Quick-guide.pdf or
+Cooler-Wetter-or-Drying-Guidebook.pdf. The game answers appear in
+L01-Practice-Workbook-Guide.pdf. Bench-postures.pdf fits on one A4 sheet.
+
+For your own lab records, work offline in a private folder. Use a fresh
+copy of workbooks/L01-Acceptance.xlsx. Review every row on Decision.
+Green leads to separate checks at the intended tray load and duration.
+
+Export a JSON study backup before leaving the tray tool. Use Open to
+restore it. Keep raw readings, identifiers and completed records private.

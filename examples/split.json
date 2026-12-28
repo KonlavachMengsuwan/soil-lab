@@ -1,0 +1,93 @@
+{
+  "format": "soil-lab-T01/1",
+  "study": {
+    "origin": "practice",
+    "id": "DEMO-02",
+    "operator": "Practice",
+    "offset": "+01:00",
+    "basis": "dry",
+    "depth": "5",
+    "conditions": "Fictional bench. Four equally exposed trays of the same soil, with independent end samples collected after weighing. The only difference between examples is the final mass of B and C.",
+    "decision": "",
+    "checks": {
+      "camera": "Illustrative fixed and repositioned AX8 medians varied by 0.1 °C or less.",
+      "coverage": "The same marked interior stayed in view in all fictional captures.",
+      "balance": "Fictional repeat readings of both check loads varied by 0.01 g or less. No observed drift in this exercise.",
+      "resolution": "Teaching choices for contrasting clear gaps with ties. Real limits need evidence from the intended setup and timing."
+    },
+    "reviewed": {
+      "camera": true,
+      "coverage": true,
+      "balance": true,
+      "resolution": true
+    },
+    "limits": {
+      "temp": "0.3",
+      "water": "1",
+      "loss": "5",
+      "sync": "3"
+    },
+    "trays": [
+      {
+        "id": "A",
+        "area": "400",
+        "start": "2026-03-16T10:00",
+        "end": "2026-03-16T10:30",
+        "thermalTime": "2026-03-16T10:28",
+        "waterTime": "2026-03-16T10:31",
+        "m0": "850.00",
+        "m1": "848.20",
+        "temp": "19.2",
+        "water": "24",
+        "handling": "ok",
+        "source": "Fictional • AX8-A / sample-A / balance-A",
+        "note": ""
+      },
+      {
+        "id": "B",
+        "area": "400",
+        "start": "2026-03-16T10:00",
+        "end": "2026-03-16T10:30",
+        "thermalTime": "2026-03-16T10:28",
+        "waterTime": "2026-03-16T10:31",
+        "m0": "850.00",
+        "m1": "849.10",
+        "temp": "20.8",
+        "water": "19",
+        "handling": "ok",
+        "source": "Fictional • AX8-B / sample-B / balance-B",
+        "note": ""
+      },
+      {
+        "id": "C",
+        "area": "400",
+        "start": "2026-03-16T10:00",
+        "end": "2026-03-16T10:30",
+        "thermalTime": "2026-03-16T10:28",
+        "waterTime": "2026-03-16T10:31",
+        "m0": "850.00",
+        "m1": "848.60",
+        "temp": "22.1",
+        "water": "14",
+        "handling": "ok",
+        "source": "Fictional • AX8-C / sample-C / balance-C",
+        "note": ""
+      },
+      {
+        "id": "D",
+        "area": "400",
+        "start": "2026-03-16T10:00",
+        "end": "2026-03-16T10:30",
+        "thermalTime": "2026-03-16T10:28",
+        "waterTime": "2026-03-16T10:31",
+        "m0": "850.00",
+        "m1": "849.50",
+        "temp": "23.7",
+        "water": "9",
+        "handling": "ok",
+        "source": "Fictional • AX8-D / sample-D / balance-D",
+        "note": ""
+      }
+    ]
+  }
+}

@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'">
+<title>L01 threshold planner · Soil Lab</title>
+<style>
+:root{--green:#094c43;--ink:#172e2b;--sage:#526863;--rule:#d8e2dd;--paper:#fff;--wash:#edf6ef;--rust:#8b481a;--amber:#fff1d9;--focus:#147b69}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:#f5f7f3;font:15px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+main,header{width:min(1150px,94%);margin:auto}
+header,.row,.tools,.heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{padding:18px 0;border-bottom:1px solid var(--rule)}
+.brand{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:19px;color:var(--green);letter-spacing:-.4px}
+.brand small{font-weight:550;letter-spacing:.03em;font-size:12px;color:var(--sage);border-left:1px solid #b9c9c1;padding-left:12px}
+button,input{font:inherit;color:inherit}
+button,summary{cursor:pointer}
+button{border:1px solid #bdcfc5;background:white;padding:9px 14px;border-radius:9px;display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;color:var(--green)}
+button:hover{background:#e5f1eb}button.primary{color:white;background:var(--green);border-color:var(--green)}button.primary:hover{background:#126759}
+:focus-visible{outline:3px solid #289e88;outline-offset:3px}
+.heading{padding:24px 0 21px}
+h1,h2,h3,p{margin:0}
+h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:400;line-height:1.16;color:var(--green)}
+h1{font-size:clamp(30px,3.8vw,42px);letter-spacing:-.9px}
+h2{font-size:24px;letter-spacing:-.4px}
+h3{font-size:15px;font-weight:650;line-height:1.35}
+.heading p{color:var(--sage);margin-top:7px;max-width:780px}
+.tag{display:inline-flex;color:var(--rust);background:var(--amber);font-size:12px;line-height:1.35;font-weight:650;padding:7px 10px;border-radius:8px;align-items:center;gap:7px;white-space:nowrap;align-self:flex-start}
+.tag::before{content:"";width:7px;height:7px;background:#c27026;border-radius:50%}
+.layout{display:grid;grid-template-columns: minmax(290px, .7fr) minmax(0,1.5fr);gap:18px;align-items:start}
+.panel{padding:22px;border-radius:16px;background:var(--paper);border:1px solid var(--rule);box-shadow:0 2px 6px #14382905}
+.panel+.panel{margin-top:16px}
+.note,small{font-size:13px;color:var(--sage);line-height:1.5}
+p.note{margin-top:8px}
+fieldset{border:0;min-width:0;margin:20px 0 0;padding:0}
+fieldset+fieldset{border-top:1px solid var(--rule);padding-top:16px;position:relative}
+legend{float:left;display:block;width:100%;margin-bottom:6px;padding:0;font-size:12px;color:var(--green);font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+label{display:flex;clear:both;align-items:center;justify-content:space-between;gap:6px;font-size:14px;padding:5px 0}
+label>span{display:flex;flex-direction:column;font-weight:550}
+label small{font-size:12px;font-weight:400}
+input{display:block;width:102px;max-width:36%;min-width:72px;height:43px;background:#f8faf8;border:1px solid #bdcec5;border-radius:8px;padding:7px 10px;text-align:right;font-size:16px;font-variant-numeric:tabular-nums}
+input[aria-invalid=true]{border-color:#b44724;background:#fff2eb}
+.error{color:#953514;background:#fff6ee;border-radius:8px;padding:12px 14px;margin-top:12px}
+.error:empty,[hidden]{display:none!important}
+table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+caption{text-align:left;color:var(--sage)}
+th,td{text-align:right;border-bottom:1px solid #dfe7e2;padding:11px 9px;vertical-align:middle}
+thead th{font-size:12px;color:#425853;background:#f3f6f3;line-height:1.4}
+tbody th,th:first-child{text-align:left}
+tbody th{font-weight:600}
+tbody th small{font-weight:400;display:block;font-size:12px}
+thead th:first-child{border-top-left-radius:7px}thead th:last-child{border-top-right-radius:7px}
+td[data-n],output{font-variant-numeric:tabular-nums;font-weight:650;color:var(--green)}
+.precision td:last-child,.precision thead th:last-child{background:var(--wash);color:var(--green)}
+.precision table,.checks table{margin-top:15px}
+td span{font-size:12px;font-weight:500;white-space:nowrap}
+.callout{display:flex;gap:12px;align-items:center;background:var(--wash);padding:11px 14px;border-radius:10px;margin:14px 0 0;color:var(--green);font-size:14px}
+.callout output{font-size:20px;white-space:nowrap;font-weight:650}
+.checks h3{margin-top:14px;color:var(--green)}
+.checks p{font-size:14px;margin:6px 0 0}
+.checks p.note{font-size:13px}
+.calc{margin:18px 0}
+summary{font-size:16px;font-weight:650;color:var(--green)}
+.proof{display:grid;grid-template-columns:1fr 1fr;gap:18px 28px;font-size:14px;padding-top:16px}
+.proof p{margin:7px 0}
+.math{background:#f5f8f6;padding:8px 10px;border-radius:7px;font-variant-numeric:tabular-nums;color:var(--green);font-weight:570}
+footer{padding:0 0 24px;color:var(--sage);font-size:13px}
+footer p+p{margin-top:7px}
+a{color:var(--green);text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+.mobile{display:none}
+@media(max-width:980px){
+ .layout{grid-template-columns:290px minmax(0,1fr);gap:12px}.panel{padding:17px}
+ .heading{align-items:flex-start;flex-direction:column}.heading .tag{order:-1}
+ th,td{padding:9px 5px}
+}
+@media(max-width:840px){
+ main,header{width:min(680px,94%)}.layout,.proof{grid-template-columns:1fr}
+ .inputs{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}.inputs h2,.inputs>p{grid-column:1/-1}
+ fieldset+fieldset{padding:0;border:0}
+ .brand small{display:none}
+}
+@media(max-width:600px){
+ body{font-size:14px}header{padding:12px 0}.tools{gap:7px}button{padding:9px;min-height:43px;font-size:12px}
+ .brand{gap:6px;font-size:17px}.brand svg{width:27px}.tools svg{display:none}
+ .heading{padding:18px 0}.inputs{display:block}fieldset+fieldset{border-top:1px solid var(--rule);padding-top:14px;margin-top:12px}
+ fieldset{margin-top:15px}
+ .panel{border-radius:13px;padding:15px}h2{font-size:22px}
+ .callout{flex-wrap:wrap;gap:2px 12px}.callout output{font-size:18px}
+ .desktop{display:none}.mobile{display:inline}
+ th,td{font-size:13px;padding:9px 4px}thead th{font-size:11.5px}
+ .precision td span,.precision td output{display:block}.precision th{width:33%}
+ .checks table,.checks tbody,.checks td,.checks th,.checks tr{display:block;width:100%}
+ .checks thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .checks tbody th{background:#f3f6f3;border:0}
+ .checks td{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+ .checks td::before{content:attr(data-label);font-size:13px;color:var(--sage);font-weight:450;text-align:left}
+ .checks tr+tr{margin-top:10px}
+ .precision tbody th small{font-size:11px}
+}
+@media(max-width:360px){button{padding:8px 6px}.brand{font-size:15px}.brand svg{display:none}.panel{padding:12px}th,td{font-size:12px;padding:8px 3px}}
+@page{size:A4 portrait;margin:11mm 12mm}
+@media print{
+ *{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ body{background:white;font:9.5pt/1.3 Arial,sans-serif}
+ header,main{width:100%;max-width:none;padding:0}.tools,.mobile{display:none}.desktop{display:inline}
+ header{padding-bottom:7px}.brand{font-size:15px}.brand small{display:inline}.brand svg{width:24px;height:24px}
+ .heading{padding:10px 0;display:block}.heading .tag{padding:3px 6px;margin-top:5px}
+ h1{font-size:23pt}h2{font-size:15pt}h3,summary{font-size:10pt}.heading p{margin-top:4px}
+ .layout{display:block}.panel,.panel+.panel{padding:9px 12px;margin:8px 0 0;border-radius:7px;box-shadow:none;break-inside:avoid}
+ .inputs{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}.inputs h2,.inputs>p{grid-column:1/-1}
+ .inputs>p.note{display:none}
+ fieldset,fieldset+fieldset{border:0;padding:0;margin:7px 0 0}legend{margin:0 0 4px;font-size:8pt}
+ label{font-size:9pt;padding:1px 0}label span{display:inline}label small{margin-left:4px}
+ input{border:none;background:none;min-height:0;height:18px;font-size:9pt;font-weight:bold;padding:0;width:82px}
+ .note,small,.checks p.note,.checks p,footer,.proof,.callout{font-size:8.7pt;line-height:1.3}
+ p.note,.checks p,.checks h3,.precision table,.checks table,.callout{margin-top:5px}
+ table th,table td,thead th,tbody th small,td span{font-size:8.6pt;padding:4px 6px}tbody th small{display:inline;margin-left:4px;padding:0}td span{padding:0}
+ .precision th{width:auto}.precision td span,.precision td output{display:inline}
+ .checks table{display:table}.checks tbody{display:table-row-group}.checks thead{display:table-header-group;position:static;width:auto;height:auto;clip-path:none}
+ .checks tr{display:table-row}.checks td,.checks th{display:table-cell;width:auto}.checks td::before{display:none}
+ .callout{padding:5px 9px}.callout output{font-size:12pt}.calc{margin:7px 0 0}
+ .calc.panel{break-before:page;border:0;padding:0;margin:0}
+ .calc::before{content:"Soil Lab   /   L01 threshold planner   ·   Planning example only";display:block;color:var(--sage);font-weight:bold;font-size:9pt;border-bottom:1px solid var(--rule);margin:0 0 15px;padding:0 0 10px}
+ .proof{grid-template-columns:1fr;gap:13px;font-size:10.3pt;line-height:1.38;padding-top:16px}.proof p{margin:6px 0}.math{padding:7px 10px}
+ .calc h3{font-size:11.5pt;color:var(--green)}.calc summary{font:19pt Georgia,serif;color:var(--green)}
+ footer{margin-top:12px;padding:10px 0 0;border-top:1px solid var(--rule);font-size:9.6pt}summary{list-style:none}summary::-webkit-details-marker{display:none}
+}
+</style>
+</head>
+<body>
+<header>
+<div class="brand"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#094c43"/><path d="M4 13Q13 11 27 22M4 18Q14 17 23 25M7 23L14 26M17 15L27 12" stroke="#d2efae" stroke-width="1.6" fill="none" stroke-linecap="round"/><circle cx="18" cy="8" r="3" fill="#f8b263"/></svg>Soil Lab <small>L01 threshold planner</small></div>
+<div class="tools"><button id="reset" type="button">Reset example</button><button id="print" class="primary" type="button"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 9V3h12v6M6 18H3V9h18v9h-3M6 14h12v7H6zM17 12h1"/></svg>Print plan</button></div>
+</header>
+<main>
+<div class="heading"><div><h1>How precise should the readings be?</h1>
+<p>Choose the smallest differences worth detecting between two trays. The planner works backwards to suggested repeatability limits for the AX8 and the balance.</p></div>
+<div class="tag">Planning example only</div></div>
+<noscript>Enable JavaScript to calculate the planning limits locally.</noscript>
+<div class="layout">
+<section class="panel inputs" aria-label="Planning inputs">
+<h2>Design assumptions</h2>
+<p class="note">Enter planning values only. Results update as you type. Nothing is uploaded or saved.</p>
+<fieldset><legend>Minimum differences</legend>
+<label><span>Temperature <small>°C</small></span><input id="T" type="text" inputmode="decimal" value="1.0" maxlength="24" autocomplete="off"></label>
+<label><span>Mass loss rate <small>g/m²/h</small></span><input id="loss" type="text" inputmode="decimal" value="10" maxlength="24" autocomplete="off"></label>
+<label><span>Water content <small>Percentage points, dry basis</small></span><input id="gap" type="text" inputmode="decimal" value="1.0" maxlength="24" autocomplete="off"></label>
+</fieldset>
+<fieldset><legend>Shared conditions</legend>
+<label><span>Exposed area <small>cm² per tray</small></span><input id="area" type="text" inputmode="decimal" value="400" maxlength="24" autocomplete="off"></label>
+<label><span>Weighing interval <small>Minutes per tray</small></span><input id="minutes" type="text" inputmode="decimal" value="30" maxlength="24" autocomplete="off"></label>
+<label><span>Dry soil in one tin <small>g, excluding tin</small></span><input id="m" type="text" inputmode="decimal" value="10" maxlength="24" autocomplete="off"></label>
+<label><span>Expected water <small>% of dry soil mass</small></span><input id="water" type="text" inputmode="decimal" value="20" maxlength="24" autocomplete="off"></label>
+</fieldset>
+<p class="note">All entries must be positive except expected water, which may be zero. Use one decimal point or comma and no thousands separators.</p>
+<p id="error" class="error" role="alert"></p>
+</section>
+<div id="results" aria-live="polite" aria-atomic="true" hidden>
+<section class="panel precision">
+<h2>Repeatability targets</h2>
+<p class="note">Compare each group’s sample standard deviation (s) with its ceiling. The point screen assigns half the desired difference to random error. The stricter column gives the largest s whose individual 95% upper SD bound fits that budget.</p>
+<div class="callout"><output data-key="M"></output><span>between the two trays’ mass losses over the planned interval</span></div>
+<table aria-label="Sample standard deviation ceilings">
+<thead><tr><th>One reading</th><th>Point <span class="desktop">screen</span><span class="mobile">limit</span></th><th><span class="desktop">With 95% upper bound</span><span class="mobile">95% bound</span></th></tr></thead>
+<tbody>
+<tr><th scope="row">AX8 fixed <small>F · 3 medians</small></th><td><output data-key="T"></output> <span>°C</span></td><td><output data-key="Tu"></output> <span>°C</span></td></tr>
+<tr><th scope="row">AX8 returns <small>R · 3 medians</small></th><td><output data-key="T"></output> <span>°C</span></td><td><output data-key="Tu"></output> <span>°C</span></td></tr>
+<tr><th scope="row">Light tin <small>L · 10 placements</small></th><td><output data-key="tin"></output> <span>g</span></td><td><output data-key="tinu"></output> <span>g</span></td></tr>
+<tr><th scope="row">Loaded tin <small>H · 10 placements</small></th><td><output data-key="tin"></output> <span>g</span></td><td><output data-key="tinu"></output> <span>g</span></td></tr>
+<tr><th scope="row">Loaded tray <small>10 separate placements</small></th><td><output data-key="tray"></output> <span>g</span></td><td><output data-key="trayu"></output> <span>g</span></td></tr>
+</tbody></table>
+<p class="note">Check F and R separately. Check L and H separately. A tin test cannot establish precision at the full tray load. If only the point screen fits, collect more repeats. If the point screen fails, investigate first.</p>
+</section>
+<section class="panel checks">
+<h2>Checks for systematic problems</h2>
+<h3>AX8 coverage and stability</h3>
+<p>Require all six full soil views. Flag every image retaining less than 95% of eligible pixel centres (n/N). Review systematic gaps even above 95% and verify the same physical patch.</p>
+<p>Investigate if the absolute difference between R and F means, the range of three tile prechecks or |B1 − B0| exceeds <output data-key="alert"></output>. Flag a change above <output data-key="mask"></output> in any frame’s median after independently marking the mask again.</p>
+<h3>Balance checks at each load</h3>
+<table aria-label="Diagnostic ceilings for each weighing load"><thead><tr><th>Load</th><th>Display step d</th><th>Absolute zero return</th><th>Optional hold span</th></tr></thead>
+<tbody><tr><th scope="row">Tins L and H</th><td data-label="Display step d">≤ <output data-key="t2"></output></td><td data-label="Absolute zero return">≤ <output data-key="tb"></output></td><td data-label="Optional hold span">≤ <output data-key="t2"></output></td></tr>
+<tr><th scope="row">Loaded tray</th><td data-label="Display step d">≤ <output data-key="r2"></output></td><td data-label="Absolute zero return">≤ <output data-key="rb"></output></td><td data-label="Optional hold span">≤ <output data-key="r2"></output></td></tr></tbody></table>
+<p class="note">Use displayed readings. Note the signed empty return before zeroing. Hold span is maximum minus minimum across the hold. Identical digits can hide smaller changes.</p>
+</section>
+</div>
+<section class="panel" id="missing" hidden><h2>Check the planning values</h2><p class="note">No limits are shown until all seven inputs are valid.</p></section>
+</div>
+<details class="panel calc" id="method">
+<summary>Equations and limits of this screen</summary>
+<div class="proof">
+<section><h3>One pair of independent readings</h3><p>The 95% random difference allowance uses 1.96 times the standard deviation of a contrast. Two medians give √2 times the per-frame SD. Two tray losses use four weighings, giving twice the per-weighing SD.</p>
+<p class="math">AX8 ceiling = 0.5 T / (1.96 √2)<br>M = loss gap × (area / 10,000) × (minutes / 60)<br>Tray ceiling = 0.5 M / (1.96 × 2)</p>
+<p>T is the target temperature difference. Stability alerts use 0.20 T. Mask sensitivity uses 0.10 T.</p></section>
+<section><h3>Two gravimetric samples</h3><p>Each sample uses separate wet gross, dry gross and tare readings. Water (%) = 100 × (wet − dry) / (dry − tare). Let m be dry soil mass, w expected water divided by 100, G the desired gap in percentage points and K = 100 / m.</p>
+<p class="math">Tin ceiling = 0.5 G / [1.96 √2 K √(1 + (1 + w)² + w²)]</p>
+<p>This first-order approximation uses the same representative m and w and an equal SD per weighing. Shared tares or different loads require a revised calculation.</p></section>
+<section><h3>Finite-sample allowance</h3><p>For each group, the one-sided 95% upper bound on the population SD is s × √[ν / χ²(0.05, ν)], with ν = group size − 1 and χ² the lower-tail quantile.</p>
+<p class="math">Stricter s ceiling = point ceiling / multiplier<br>3 readings · 4.41539644<br>10 readings · 1.64519757</p>
+<p>These individual bounds assume stable, independent normal errors. They provide no combined coverage guarantee across groups or pairs.</p></section>
+<section><h3>Per-reading balance flags</h3><p>Allow one quarter of the target contrast for a diagnostic check on bounded reading errors. Sum absolute first-order sensitivities for two samples or four tray readings.</p>
+<p class="math">Tin b = 0.25 G / [2 K (2 + 2 w)]<br>Tray b = 0.25 M / 4<br>d ≤ 2 b &nbsp;·&nbsp; |zero return| ≤ b &nbsp;·&nbsp; hold span ≤ 2 b</p>
+<p>Use these as separate warnings. Adding them to observed scatter can count the same error twice. Tile shifts alone cannot isolate camera drift.</p></section>
+</div>
+</details>
+<footer>
+<p><strong>Proposed engineering checks only.</strong> The fractions and coverage flags are planning choices. Displayed values are rounded. Check near-boundary values using the equations. Review calibration, registration, sampling, handling, area, time and drift separately. This page cannot approve a T01 run or set its interpretation limits.</p>
+<p>Statistical references &nbsp;·&nbsp; <a href="https://www.itl.nist.gov/div898/handbook/prc/section2/prc231.htm" target="_blank" rel="noopener noreferrer">NIST, one-sided SD bounds</a> &nbsp;·&nbsp; <a href="https://www.nist.gov/pml/nist-technical-note-1297/nist-tn-1297-appendix-law-propagation-uncertainty" target="_blank" rel="noopener noreferrer">NIST TN 1297, Appendix A, uncertainty propagation</a></p>
+</footer>
+</main>
+<script>
+'use strict';
+const fields=Array.from(document.querySelectorAll('input'));
+const get=id=>document.getElementById(id);
+const fmt=x=>x<0.0001||x>=1e5 ? x.toExponential(4).replace('e+','e') : Number(x.toPrecision(5)).toString();
+const thermalFactor=4.415396442701798, balanceFactor=1.6451975743942215;
+function calculate(){
+  const v={},invalid=[];
+  for(const field of fields){
+    const raw=field.value.trim().replace(',','.');
+    const n=/^(?:\d+(?:\.\d*)?|\.\d+)$/.test(raw)?Number(raw):NaN;
+    const valid=Number.isFinite(n)&&(field.id==='water'?n>=0:n>0);
+    if(!valid)invalid.push(field.labels[0].querySelector('span').firstChild.textContent.trim());
+    field.setAttribute('aria-invalid',String(!valid));v[field.id]=n;
+  }
+  const {T,loss,gap,area,minutes,m,water}=v;
+  const w=water/100, K=100/m;
+  const M=loss*(area/10000)*(minutes/60);
+  const t=.5*T/(1.96*Math.SQRT2),tray=.5*M/(1.96*2);
+  const tin=.5*gap/(1.96*Math.SQRT2*K*Math.sqrt(1+(1+w)**2+w**2));
+  const tb=.25*gap/(2*K*(2+2*w)),rb=.25*M/4;
+  const limits={T:t,Tu:t/thermalFactor,tin,tinu:tin/balanceFactor,tray,trayu:tray/balanceFactor,M,alert:.20*T,mask:.10*T,tb,rb,t2:2*tb,r2:2*rb};
+  const err=invalid.length?'Check '+invalid.join(', ')+'.':Object.values(limits).some(n=>!Number.isFinite(n)||n<=0)?'Choose values within numerical range.':'';
+  get('error').textContent=err;
+  get('results').hidden=!!err;get('missing').hidden=!err;
+  document.querySelectorAll('output').forEach(el=>{
+    const key=el.dataset.key;
+    const unit=['M','tb','rb','t2','r2'].includes(key)?' g':['alert','mask'].includes(key)?' °C':'';
+    el.textContent=err?'':fmt(limits[key])+unit;
+    el.title=err?'':String(limits[key])+unit;
+  });
+}
+fields.forEach(el=>el.addEventListener('input',calculate));
+get('reset').addEventListener('click',()=>{for(const el of fields)el.value=el.defaultValue;calculate()});
+get('print').addEventListener('click',()=>window.print());
+let opened=false;
+window.addEventListener('beforeprint',()=>{opened=get('method').open;get('method').open=true});
+window.addEventListener('afterprint',()=>{get('method').open=opened});
+calculate();
+</script>
+</body>
+</html>

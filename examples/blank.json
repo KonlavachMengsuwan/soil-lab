@@ -1,0 +1,93 @@
+{
+  "format": "soil-lab-T01/1",
+  "study": {
+    "origin": "study",
+    "id": "",
+    "operator": "",
+    "offset": "",
+    "basis": "",
+    "depth": "",
+    "conditions": "",
+    "decision": "",
+    "checks": {
+      "camera": "",
+      "coverage": "",
+      "balance": "",
+      "resolution": ""
+    },
+    "reviewed": {
+      "camera": false,
+      "coverage": false,
+      "balance": false,
+      "resolution": false
+    },
+    "limits": {
+      "temp": "",
+      "water": "",
+      "loss": "",
+      "sync": ""
+    },
+    "trays": [
+      {
+        "id": "A",
+        "area": "",
+        "start": "",
+        "end": "",
+        "thermalTime": "",
+        "waterTime": "",
+        "m0": "",
+        "m1": "",
+        "temp": "",
+        "water": "",
+        "handling": "",
+        "source": "",
+        "note": ""
+      },
+      {
+        "id": "B",
+        "area": "",
+        "start": "",
+        "end": "",
+        "thermalTime": "",
+        "waterTime": "",
+        "m0": "",
+        "m1": "",
+        "temp": "",
+        "water": "",
+        "handling": "",
+        "source": "",
+        "note": ""
+      },
+      {
+        "id": "C",
+        "area": "",
+        "start": "",
+        "end": "",
+        "thermalTime": "",
+        "waterTime": "",
+        "m0": "",
+        "m1": "",
+        "temp": "",
+        "water": "",
+        "handling": "",
+        "source": "",
+        "note": ""
+      },
+      {
+        "id": "D",
+        "area": "",
+        "start": "",
+        "end": "",
+        "thermalTime": "",
+        "waterTime": "",
+        "m0": "",
+        "m1": "",
+        "temp": "",
+        "water": "",
+        "handling": "",
+        "source": "",
+        "note": ""
+      }
+    ]
+  }
+}

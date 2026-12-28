@@ -1,0 +1,5 @@
+﻿Study ID,Origin,Tray ID,Start weighing (ISO 8601),AX8 capture (ISO 8601),End weighing (ISO 8601),Water sampling (ISO 8601),Surface median (°C),Independent water (% dry mass),Sample depth from surface (mm),Start gross mass (g),End gross mass (g),Mass lost (g),Exposed area (cm²),Exposed area (m²),Duration (min),Duration (h),Gross mass loss rate (g/m²/h),Time limit (min)
+CLOCK-01,Fictional practice,A,2026-03-16T10:00:00+01:00,2026-03-16T10:27:00+01:00,2026-03-16T10:30:00+01:00,2026-03-16T10:31:00+01:00,19.2,24,5,850.00,848.20,1.80,400,0.04,30,0.5,90,3
+CLOCK-01,Fictional practice,B,2026-03-16T10:00:45+01:00,2026-03-16T10:27:45+01:00,2026-03-16T10:30:45+01:00,2026-03-16T10:31:45+01:00,20.8,19,5,850.00,849.10,0.90,400,0.04,30,0.5,45,3
+CLOCK-01,Fictional practice,C,2026-03-16T10:01:30+01:00,2026-03-16T10:28:30+01:00,2026-03-16T10:31:30+01:00,2026-03-16T10:32:30+01:00,22.1,14,5,850.00,848.60,1.40,400,0.04,30,0.5,70,3
+CLOCK-01,Fictional practice,D,2026-03-16T10:02:15+01:00,2026-03-16T10:29:15+01:00,2026-03-16T10:32:15+01:00,2026-03-16T10:33:15+01:00,23.7,9,5,850.00,849.50,0.50,400,0.04,30,0.5,25,3
