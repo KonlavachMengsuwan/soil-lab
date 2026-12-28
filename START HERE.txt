@@ -4,9 +4,12 @@ Independent teaching materials for soil science
 Extract the ZIP first. Open start.html to choose an activity. The three
 files below also work on their own in a browser with JavaScript enabled.
 
-For the 60-minute lesson, open the Worksheet section in start.html or
-open output/pdf/Soil-Lab-Student-Worksheet.pdf. Save a copy before
-typing, or print six A4 pages. Answer questions 1 and 2 before playing.
+For the 60-minute lesson, open Slides in start.html. The student
+PowerPoint and PDF are in output/slides. Open the worksheet in
+output/pdf/Soil-Lab-Student-Worksheet.pdf. Save a copy before typing
+or print six A4 pages. Answer questions 1 and 2 before playing.
+If you are offline, use the local game files listed below. The QR
+codes and links in the slides open the online games.
 
 1   L01-Decision-Lab.html
     Decide whether each simulated instrument check is green, amber or red.

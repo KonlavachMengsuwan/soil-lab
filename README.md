@@ -4,7 +4,8 @@
   <strong><a href="https://konlavachmengsuwan.github.io/soil-lab/start.html">Open Soil Lab</a></strong> &nbsp; · &nbsp;
   <a href="https://konlavachmengsuwan.github.io/soil-lab/L01-Decision-Lab.html">Decision Lab</a> &nbsp; · &nbsp;
   <a href="https://konlavachmengsuwan.github.io/soil-lab/index.html">Four trays</a> &nbsp; · &nbsp;
-  <a href="#student-worksheet">Student worksheet</a> &nbsp; · &nbsp;
+  <a href="#student-slides">Student slides</a> &nbsp; · &nbsp;
+  <a href="#student-worksheet">Worksheet</a> &nbsp; · &nbsp;
   <a href="#print-the-games-poster">Poster</a> &nbsp; · &nbsp;
   <a href="https://github.com/KonlavachMengsuwan/soil-lab/archive/refs/heads/main.zip">Offline kit</a>
 </p>
@@ -12,6 +13,23 @@
 **A soil tray looks cooler than its neighbour. Is it wetter, or is it losing mass faster?** Make a prediction, then use the camera and balance readings to test it.
 
 *Cooler, Wetter or Drying?* is an independent soil science teaching kit for students, instructors and laboratory teams. All the examples are simulated. You can play both activities in a browser without an account, camera or balance.
+
+## Student slides
+
+<table>
+<tr>
+<td align="center" width="43%">
+<a href="https://konlavachmengsuwan.github.io/soil-lab/output/slides/Soil-Lab-Student-Lesson.pdf"><img src="docs/figures/student-lesson.jpg" width="420" alt="Preview the student slides for Cooler, Wetter or Drying?"></a>
+</td>
+<td>
+<p><strong>17 illustrated slides for a 60-minute lesson</strong></p>
+<p>Make a prediction, check five simulated lab runs and compare four soil trays. Each activity points you to the right question in the <a href="#student-worksheet">student worksheet</a>.</p>
+<p><strong><a href="https://konlavachmengsuwan.github.io/soil-lab/output/slides/Soil-Lab-Student-Lesson.pptx">Download PowerPoint</a></strong> (5.7 MB)<br>
+<a href="https://konlavachmengsuwan.github.io/soil-lab/output/slides/Soil-Lab-Student-Lesson.pdf">View slides as a PDF</a> (1.9 MB)</p>
+<p>Use the links or QR codes in the slides to open both games. <a href="https://konlavachmengsuwan.github.io/soil-lab/start.html#slides">Open the lesson on Soil Lab</a>.</p>
+</td>
+</tr>
+</table>
 
 ## Student worksheet
 

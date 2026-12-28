@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#102535">
   <meta name="referrer" content="no-referrer">
-  <meta name="description" content="Play the L01 Decision Lab and explore a four-tray soil experiment. Compare surface temperature, water content and mass loss with simulated data. Download the fillable student worksheet and printable QR poster for both games.">
+  <meta name="description" content="Play the L01 Decision Lab and explore a four-tray soil experiment. Compare surface temperature, water content and mass loss with simulated data. Follow the student slides, complete the worksheet and print the QR poster for both games.">
   <title>Soil Lab · Cooler, Wetter or Drying?</title>
   <style>
     @font-face { font-family: Inter; src: url("assets/inter.woff2") format("woff2"); font-weight: 100 900; font-display: swap }
@@ -134,11 +134,22 @@
       .hero h1 { font-size: 7.7vw }
       li a { font-size: .85rem; gap: .5rem }
     }
-    #worksheet, #poster {
+    #slides, #worksheet, #poster {
       scroll-margin-top: 1.2rem; margin-top: 2rem;
       display: grid; grid-template-columns: minmax(17rem, 32%) minmax(0, 1fr);
       border: 1px solid #cdd8cd; border-radius: 16px; background: #fffefa;
     }
+    #slides { grid-template-columns: 44% minmax(0, 1fr) }
+    .slides-preview {
+      display: grid; place-items: center; padding: clamp(1.25rem, 2.45vw, 2.15rem);
+      border-radius: 15px 0 0 15px; background: #dce8ee;
+      background-image: linear-gradient(120deg, #e8f1f3, #c0d8dd);
+    }
+    .slides-preview img {
+      display: block; width: 100%; height: auto; border-radius: 3px;
+      box-shadow: 0 12px 24px #10253529, 0 1px 5px #10253521;
+    }
+    .slides-preview:hover img { outline: 3px solid var(--teal); outline-offset: 4px }
     #worksheet { grid-template-columns: minmax(0, 1fr) 40% }
     .worksheet-preview {
       display: grid; place-items: center; overflow: hidden; border-radius: 0 15px 15px 0;
@@ -186,6 +197,7 @@
     .poster-files svg { color: var(--citrus) }
     .poster-files a:hover { background: var(--ink) }
     .handout-copy .print-note { font-size: .88rem; max-width: none }
+    #slides .print-note { display: flex; flex-wrap: wrap; gap: .45rem .85rem }
     .print-note span { white-space: nowrap }
     .print-note a { color: var(--teal); font-weight: 650; text-decoration: underline; text-underline-offset: .18em }
     .print-note a:hover { color: var(--ink) }
@@ -206,7 +218,9 @@
       .handout-copy p { font-size: .93rem }
     }
     @media (max-width: 680px) {
-      #worksheet, #poster { display: flex; flex-direction: column; border-radius: 12px; margin-top: 1.35rem; scroll-margin-top: .75rem }
+      #slides, #worksheet, #poster { display: flex; flex-direction: column; border-radius: 12px; margin-top: 1.35rem; scroll-margin-top: .75rem }
+      .slides-preview { border-radius: 11px 11px 0 0 }
+      .slides-preview img { max-width: 25rem }
       .worksheet-preview { order: -1; border-radius: 11px 11px 0 0; padding-block: 1.4rem }
       .worksheet-preview img { width: min(48%, 9rem) }
       .worksheet-actions { margin: 1.1rem 0 .6rem; gap: .35rem 1.1rem }
@@ -216,11 +230,15 @@
       .handout-copy h2 { font-size: clamp(1.9rem, 7.7vw, 2.4rem) }
       .handout-copy .eyebrow svg { width: 19px }
     }
-    @media (max-width: 490px) {
+    @media (max-width: 540px) {
       .links .github { display: none }
     }
+    @media (max-width: 430px) {
+      nav { flex-direction: column; gap: .38rem; padding: .9rem 0 .4rem }
+      header nav .links { width: 100%; justify-content: space-around; font-size: .86rem; gap: .4rem }
+      header .links a { min-height: 2.4rem }
+    }
     @media (max-width: 400px) {
-      header .links { gap: .68rem; font-size: .77rem }
       header .brand { gap: .38rem; font-size: 1.14rem }
       header .brand svg { width: 21px }
       header .links a svg { display: none }
@@ -245,6 +263,7 @@
           Soil Lab
         </div>
         <div class="links">
+          <a href="#slides">Slides</a>
           <a href="#worksheet">Worksheet</a>
           <a href="#poster">Poster</a>
           <a href="#resources">Resources</a>
@@ -302,6 +321,30 @@
       </div>
       <svg class="arrow" width="24" height="24" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg>
     </a>
+    <section id="slides" aria-labelledby="slides-title">
+      <a class="slides-preview" href="output/slides/Soil-Lab-Student-Lesson.pdf" aria-label="Preview all 17 student slides as a PDF">
+        <img src="docs/figures/student-lesson.jpg" width="1088" height="612" loading="lazy"
+             alt="Cooler, Wetter or Drying? A seedling on a soil block with a thermal view of the surface.">
+      </a>
+      <div class="handout-copy">
+        <div class="eyebrow">
+          <svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M2 3h20M4 3v13h16V3M12 16v5m-4 0 4-3 4 3M8 11l3-3 2 2 3-3"/>
+          </svg>
+          17 slides · 60 minutes
+        </div>
+        <h2 id="slides-title">Student <em>slides</em></h2>
+        <p>Follow both games step by step. Use the QR codes or links to play, then record your decisions on the matching worksheet pages.</p>
+        <div class="worksheet-actions">
+          <a class="action" href="output/slides/Soil-Lab-Student-Lesson.pptx" download>
+            Download PowerPoint
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
+          </a>
+          <a class="open" href="output/slides/Soil-Lab-Student-Lesson.pdf">View slides as PDF</a>
+        </div>
+        <p class="print-note"><span>PPTX · 5.7 MB</span> <span>PDF · 1.9 MB</span> <a href="#worksheet">Get the worksheet</a></p>
+      </div>
+    </section>
     <section id="worksheet" aria-labelledby="worksheet-title">
       <div class="handout-copy">
         <div class="eyebrow">
@@ -319,7 +362,7 @@
           </a>
           <a class="open" href="output/pdf/Soil-Lab-Student-Worksheet.pdf">Open PDF</a>
         </div>
-        <p class="print-note">Save a copy to type your answers, or print all six pages in A4 portrait. <span>PDF · 4.7 MB</span></p>
+        <p class="print-note">Save a copy to type your answers or print six A4 pages in portrait. <span>PDF · 4.7 MB</span></p>
       </div>
       <div class="worksheet-preview">
         <img src="docs/figures/worksheet-4.jpg" width="609" height="860" loading="lazy"
